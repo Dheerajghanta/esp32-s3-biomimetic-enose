@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "author": "23ECE101 Canine E-Nose",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-s3-devkitc-1",
+      "id": "esp",
+      "top": 60,
+      "left": -40,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gas-sensor",
+      "id": "mq2",
+      "top": -130,
+      "left": -150,
+      "attrs": {
+        "ppm": "200"
+      }
+    },
+    {
+      "type": "wokwi-gas-sensor",
+      "id": "mq135",
+      "top": -130,
+      "left": -10,
+      "attrs": {
+        "ppm": "200"
+      }
+    },
+    {
+      "type": "wokwi-gas-sensor",
+      "id": "mq3",
+      "top": -130,
+      "left": 130,
+      "attrs": {
+        "ppm": "200"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "fan_pwm",
+      "top": 70,
+      "left": 170,
+      "attrs": {
+        "color": "cyan",
+        "label": "PWM Sniff Fan"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "hazard_led",
+      "top": 145,
+      "left": 170,
+      "attrs": {
+        "color": "red",
+        "label": "Hazard Alert"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_fan",
+      "top": 105,
+      "left": 110,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_haz",
+      "top": 180,
+      "left": 110,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 210,
+      "left": 165,
+      "attrs": {
+        "volume": "0.8"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:5V",
+      "mq2:VCC",
+      "red",
+      []
+    ],
+    [
+      "esp:5V",
+      "mq135:VCC",
+      "red",
+      []
+    ],
+    [
+      "esp:5V",
+      "mq3:VCC",
+      "red",
+      []
+    ],
+    [
+      "esp:GND.1",
+      "mq2:GND",
+      "black",
+      []
+    ],
+    [
+      "esp:GND.1",
+      "mq135:GND",
+      "black",
+      []
+    ],
+    [
+      "esp:GND.1",
+      "mq3:GND",
+      "black",
+      []
+    ],
+    [
+      "mq2:AOUT",
+      "esp:1",
+      "green",
+      []
+    ],
+    [
+      "mq135:AOUT",
+      "esp:2",
+      "blue",
+      []
+    ],
+    [
+      "mq3:AOUT",
+      "esp:4",
+      "orange",
+      []
+    ],
+    [
+      "esp:8",
+      "r_fan:1",
+      "cyan",
+      []
+    ],
+    [
+      "r_fan:2",
+      "fan_pwm:A",
+      "cyan",
+      []
+    ],
+    [
+      "fan_pwm:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "esp:10",
+      "r_haz:1",
+      "red",
+      []
+    ],
+    [
+      "r_haz:2",
+      "hazard_led:A",
+      "red",
+      []
+    ],
+    [
+      "hazard_led:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "esp:9",
+      "bz1:1",
+      "gold",
+      []
+    ],
+    [
+      "bz1:2",
+      "esp:GND.2",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
+}
